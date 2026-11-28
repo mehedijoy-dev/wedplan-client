@@ -35,12 +35,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(
-        "h-full antialiased font-sans scroll-smooth",
+        "dark h-full antialiased font-sans scroll-smooth",
         outfit.variable,
         playfair.variable,
       )}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/20">
+      <body className="min-h-full flex flex-col bg-[#09090b] text-white selection:bg-accent selection:text-accent-foreground">
         <Navbar />
         <main className="flex flex-1 flex-col">{children}</main>
         <Footer />
