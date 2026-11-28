@@ -14,7 +14,7 @@ import { uploadImage } from "@/lib/upload";
 import type { Service } from "@/types";
 
 const fieldClass =
-  "w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "w-full rounded-2xl border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all duration-300 [&>option]:bg-[#121216] [&>option]:text-white";
 
 export default function ServiceForm({ service }: { service?: Service }) {
   const router = useRouter();
@@ -73,21 +73,32 @@ export default function ServiceForm({ service }: { service?: Service }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border bg-card p-5 sm:p-6"
+      className="space-y-6 rounded-3xl border border-white/15 bg-[#121216] p-6 sm:p-8 backdrop-blur-2xl shadow-2xl text-white"
     >
       <div className="space-y-2">
-        <Label htmlFor="serviceName">Service Name</Label>
+        <Label
+          htmlFor="serviceName"
+          className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+        >
+          Service Name
+        </Label>
         <Input
           id="serviceName"
           name="serviceName"
           defaultValue={service?.serviceName}
           placeholder="e.g. Cinematic Wedding Photography"
+          className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 rounded-2xl h-12 focus-visible:ring-accent"
         />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="category">Category</Label>
+          <Label
+            htmlFor="category"
+            className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+          >
+            Category
+          </Label>
           <select
             id="category"
             name="category"
@@ -105,7 +116,12 @@ export default function ServiceForm({ service }: { service?: Service }) {
           </select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="price">Price (BDT)</Label>
+          <Label
+            htmlFor="price"
+            className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+          >
+            Price (BDT)
+          </Label>
           <Input
             id="price"
             name="price"
@@ -113,48 +129,65 @@ export default function ServiceForm({ service }: { service?: Service }) {
             min="1"
             defaultValue={service?.price}
             placeholder="e.g. 50000"
+            className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 rounded-2xl h-12 focus-visible:ring-accent"
           />
         </div>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="location">Location</Label>
+        <Label
+          htmlFor="location"
+          className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+        >
+          Location
+        </Label>
         <Input
           id="location"
           name="location"
           defaultValue={service?.location}
           placeholder="e.g. Dhaka"
+          className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 rounded-2xl h-12 focus-visible:ring-accent"
         />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="description">Description</Label>
+        <Label
+          htmlFor="description"
+          className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+        >
+          Description
+        </Label>
         <textarea
           id="description"
           name="description"
           rows={5}
           defaultValue={service?.description}
           placeholder="Describe what is included in this service..."
-          className={fieldClass}
+          className="w-full rounded-2xl border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all duration-300"
         />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="images">Images (1 to 5)</Label>
+      <div className="space-y-3">
+        <Label
+          htmlFor="images"
+          className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+        >
+          Images (1 to 5)
+        </Label>
         {existing.length > 0 && (
           <div className="flex flex-wrap gap-3">
             {existing.map((url) => (
-              <div key={url} className="relative">
+              <div key={url} className="relative group">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={url}
                   alt="Service"
-                  className="size-20 rounded-lg border object-cover"
+                  className="size-20 rounded-2xl border border-white/20 object-cover shadow-lg"
                 />
                 <button
                   type="button"
                   onClick={() => setExisting((p) => p.filter((u) => u !== url))}
-                  className="absolute -right-2 -top-2 rounded-full bg-destructive p-1 text-white"
+                  className="absolute -right-2 -top-2 rounded-full bg-red-600 p-1.5 text-white shadow-md hover:bg-red-700 transition-colors"
                   aria-label="Remove image"
                 >
                   <X className="size-3" />
@@ -169,16 +202,21 @@ export default function ServiceForm({ service }: { service?: Service }) {
           accept="image/*"
           multiple
           onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
+          className="bg-white/5 border-white/20 text-white file:text-white file:bg-white/10 file:border-0 file:rounded-xl file:px-3 file:py-1 file:mr-3 rounded-2xl h-12 cursor-pointer"
         />
         {files.length > 0 && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-zinc-400 font-light">
             {files.length} new image(s) selected
           </p>
         )}
       </div>
 
-      <Button type="submit" disabled={loading} className="w-full sm:w-auto">
-        {loading && <Loader2 className="size-4 animate-spin" />}
+      <Button
+        type="submit"
+        disabled={loading}
+        className="w-full sm:w-auto h-12 px-8 rounded-2xl bg-white/10 border border-white/20 text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300 shadow-xl font-medium text-base mt-2"
+      >
+        {loading && <Loader2 className="size-4 animate-spin mr-2" />}
         {loading ? "Saving..." : isEdit ? "Update Service" : "Submit Service"}
       </Button>
     </form>
