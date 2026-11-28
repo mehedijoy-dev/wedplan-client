@@ -19,14 +19,28 @@ export default function EditServicePage() {
       .catch((e: Error) => setError(e.message));
   }, [id]);
 
-  if (error) return <p className="text-destructive">{error}</p>;
+  if (error) {
+    return (
+      <div className="flex min-h-[50vh] items-center justify-center p-8 text-center">
+        <div className="rounded-3xl border border-red-500/30 bg-[#121216] p-8 shadow-2xl backdrop-blur-2xl">
+          <p className="text-red-400 font-light text-base">{error}</p>
+        </div>
+      </div>
+    );
+  }
+
   if (!service) return <PageLoader label="Loading service..." />;
 
   return (
-    <div className="space-y-6">
-      <h1 className="font-heading text-3xl font-bold text-primary">
-        Edit Service
-      </h1>
+    <div className="space-y-8">
+      <div>
+        <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Edit <span className="text-accent">Service</span>
+        </h1>
+        <p className="text-sm text-zinc-400 font-light mt-1">
+          Update your service details and listing information.
+        </p>
+      </div>
       <ServiceForm service={service} />
     </div>
   );
