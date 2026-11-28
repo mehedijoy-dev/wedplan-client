@@ -18,5 +18,9 @@ export default function DashboardRedirect() {
     );
   }, [isPending, session, router]);
 
-  return <PageLoader />;
+  return (
+    <div className="min-h-screen bg-[#09090b] flex items-center justify-center">
+      <PageLoader label="Redirecting to dashboard..." />
+    </div>
+  );
 }
