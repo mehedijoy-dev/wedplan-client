@@ -24,46 +24,56 @@ export default function AdminTransactionsPage() {
   if (!items) return <PageLoader label="Loading transactions..." />;
 
   return (
-    <div className="space-y-6">
-      <h1 className="font-heading text-3xl font-bold text-primary">
-        Transactions
-      </h1>
+    <div className="space-y-8">
+      <div>
+        <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Transactions <span className="text-accent">& Billing</span>
+        </h1>
+        <p className="text-sm text-zinc-400 font-light mt-1">
+          Monitor all subscription payments and financial transactions on the
+          platform.
+        </p>
+      </div>
 
       {items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">
+        <div className="rounded-3xl border border-dashed border-white/20 bg-[#121216] p-12 text-center text-zinc-400 font-light shadow-2xl backdrop-blur-2xl">
           No transactions yet.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border bg-card">
-          <table className="w-full min-w-[700px] text-left text-sm">
-            <thead className="border-b bg-secondary/50 text-muted-foreground">
+        <div className="overflow-x-auto rounded-3xl border border-white/15 bg-[#121216] shadow-2xl backdrop-blur-2xl">
+          <table className="w-full min-w-[700px] text-left text-sm text-zinc-300">
+            <thead className="border-b border-white/10 bg-white/5 text-zinc-400 text-xs uppercase tracking-wider font-semibold">
               <tr>
-                <th className="px-4 py-3 font-medium">Vendor</th>
-                <th className="px-4 py-3 font-medium">Plan</th>
-                <th className="px-4 py-3 font-medium">Amount</th>
-                <th className="px-4 py-3 font-medium">Status</th>
-                <th className="px-4 py-3 font-medium">Date</th>
+                <th className="px-6 py-4">Vendor</th>
+                <th className="px-6 py-4">Plan</th>
+                <th className="px-6 py-4">Amount</th>
+                <th className="px-6 py-4">Status</th>
+                <th className="px-6 py-4">Date</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-white/10">
               {items.map((t) => (
-                <tr key={t._id} className="border-b last:border-0">
-                  <td className="px-4 py-3">
-                    <p className="font-medium">
+                <tr key={t._id} className="transition-colors hover:bg-white/5">
+                  <td className="px-6 py-4">
+                    <p className="font-heading font-bold text-white tracking-tight">
                       {t.vendor?.businessName || t.vendor?.name || "Unknown"}
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-zinc-400 font-light">
                       {t.vendor?.email}
                     </p>
                   </td>
-                  <td className="px-4 py-3 capitalize">{t.plan}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-6 py-4 capitalize text-white font-medium">
+                    {t.plan}
+                  </td>
+                  <td className="px-6 py-4 text-accent font-heading font-bold">
                     {t.currency.toUpperCase()} {t.amount.toFixed(2)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-6 py-4">
                     <StatusBadge status={t.status} />
                   </td>
-                  <td className="px-4 py-3">{formatDate(t.createdAt)}</td>
+                  <td className="px-6 py-4 text-zinc-400 font-light text-xs">
+                    {formatDate(t.createdAt)}
+                  </td>
                 </tr>
               ))}
             </tbody>
