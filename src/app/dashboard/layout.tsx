@@ -102,14 +102,16 @@ export default function DashboardLayout({
 
   if (session.user.isBlocked) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center">
-        <h1 className="font-heading text-3xl font-bold text-destructive">
-          Account Blocked
-        </h1>
-        <p className="max-w-md text-muted-foreground">
-          Your account has been blocked by an administrator. Please contact
-          support for help.
-        </p>
+      <div className="flex min-h-[80vh] flex-1 flex-col items-center justify-center gap-4 p-8 text-center bg-[#09090b] text-white">
+        <div className="w-full max-w-md rounded-3xl border border-white/15 bg-[#121216] p-8 backdrop-blur-2xl shadow-2xl space-y-4">
+          <h1 className="font-heading text-3xl font-bold text-red-400">
+            Account Blocked
+          </h1>
+          <p className="text-zinc-300 font-light text-sm leading-relaxed">
+            Your account has been blocked by an administrator. Please contact
+            support for help.
+          </p>
+        </div>
       </div>
     );
   }
@@ -120,30 +122,41 @@ export default function DashboardLayout({
     .sort((a, b) => b.href.length - a.href.length)[0];
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 md:flex-row">
-      <aside className="md:w-60 md:shrink-0">
-        <p className="hidden px-3 pb-3 font-heading text-xl font-semibold capitalize md:block">
-          {role} Panel
-        </p>
-        <nav className="flex gap-2 overflow-x-auto pb-1 md:sticky md:top-24 md:flex-col md:overflow-visible">
-          {items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                active?.href === item.href
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-              )}
-            >
-              <item.icon className="size-4" />
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </aside>
-      <section className="min-w-0 flex-1">{children}</section>
+    <div className="min-h-screen bg-[#09090b] text-white">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row">
+        <aside className="md:w-64 md:shrink-0">
+          <div className="rounded-3xl border border-white/15 bg-[#121216] p-4 sm:p-6 backdrop-blur-2xl shadow-2xl md:sticky md:top-24 space-y-4">
+            <p className="hidden px-2 font-heading text-xl font-bold capitalize text-white md:block tracking-tight">
+              {role} <span className="text-accent">Panel</span>
+            </p>
+            <nav className="flex gap-2 overflow-x-auto pb-1 md:flex-col md:overflow-visible">
+              {items.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "flex items-center gap-3 whitespace-nowrap rounded-2xl px-4 py-3 text-sm font-medium transition-all duration-300",
+                    active?.href === item.href
+                      ? "bg-white/10 border border-white/20 text-accent shadow-lg font-semibold"
+                      : "text-zinc-300 hover:bg-white/5 hover:text-white font-light",
+                  )}
+                >
+                  <item.icon
+                    className={cn(
+                      "size-4",
+                      active?.href === item.href
+                        ? "text-accent"
+                        : "text-zinc-400",
+                    )}
+                  />
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </aside>
+        <section className="min-w-0 flex-1">{children}</section>
+      </div>
     </div>
   );
 }
