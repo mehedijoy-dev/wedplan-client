@@ -6,9 +6,9 @@ export default function PageLoader({
   label?: string;
 }) {
   return (
-    <div className="flex min-h-[40vh] flex-1 flex-col items-center justify-center gap-3 text-muted-foreground">
-      <Loader2 className="size-6 animate-spin text-primary" />
-      <p className="text-sm">{label}</p>
+    <div className="flex min-h-[40vh] flex-1 flex-col items-center justify-center gap-3 text-zinc-400">
+      <Loader2 className="size-7 animate-spin text-accent" />
+      <p className="text-sm font-light text-zinc-300">{label}</p>
     </div>
   );
 }
