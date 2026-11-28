@@ -68,76 +68,110 @@ export default function SubscriptionPage() {
   if (!me) return <PageLoader label="Loading subscription..." />;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="font-heading text-3xl font-bold text-primary">
-          Subscription
+        <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Subscription <span className="text-accent">Plans</span>
         </h1>
         {me.isPremium && (
-          <Badge className="gap-1 bg-accent text-accent-foreground">
-            <Crown className="size-3.5" /> Premium Vendor
+          <Badge className="gap-1.5 rounded-xl bg-accent/10 border border-accent/30 text-accent px-3 py-1 font-medium">
+            <Crown className="size-4 text-accent" /> Premium Vendor
           </Badge>
         )}
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* Free */}
-        <div className="flex flex-col gap-4 rounded-2xl border bg-card p-6">
-          <div>
-            <h2 className="font-heading text-2xl font-semibold">Free Plan</h2>
-            <p className="text-3xl font-bold">$0</p>
+        <div className="flex flex-col gap-6 rounded-3xl border border-white/15 bg-[#121216] p-6 sm:p-8 backdrop-blur-2xl shadow-2xl justify-between">
+          <div className="space-y-4">
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-white">
+                Free Plan
+              </h2>
+              <p className="text-4xl font-bold font-heading text-white mt-1">
+                $0
+              </p>
+            </div>
+            <ul className="space-y-3 text-sm text-zinc-300 font-light">
+              {freeFeatures.map((f) => (
+                <li key={f} className="flex items-center gap-3">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-white/5 border border-white/10 text-accent">
+                    <Check className="size-3.5" />
+                  </div>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="flex-1 space-y-2 text-sm">
-            {freeFeatures.map((f) => (
-              <li key={f} className="flex items-center gap-2">
-                <Check className="size-4 text-primary" /> {f}
-              </li>
-            ))}
-          </ul>
-          <Button variant="outline" disabled>
+          <Button
+            variant="outline"
+            disabled
+            className="w-full h-12 rounded-2xl border-white/20 bg-white/5 text-zinc-400 font-medium cursor-not-allowed"
+          >
             {me.isPremium ? "Free plan" : "Current plan"}
           </Button>
         </div>
 
         {/* Premium */}
-        <div className="flex flex-col gap-4 rounded-2xl border-2 border-primary bg-card p-6">
-          <div>
-            <h2 className="flex items-center gap-2 font-heading text-2xl font-semibold">
-              Premium Plan <Crown className="size-5 text-accent" />
-            </h2>
-            <p className="text-3xl font-bold">
-              $10
-              <span className="text-base font-normal text-muted-foreground">
-                {" "}
-                / month
-              </span>
-            </p>
-          </div>
-          <ul className="flex-1 space-y-2 text-sm">
-            {premiumFeatures.map((f) => (
-              <li key={f} className="flex items-center gap-2">
-                <Check className="size-4 text-primary" /> {f}
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-col gap-6 rounded-3xl border-2 border-accent bg-[#121216] p-6 sm:p-8 backdrop-blur-2xl shadow-2xl justify-between relative overflow-hidden">
+          {/* Ambient Glow */}
+          <div className="absolute w-[250px] h-[250px] bg-accent/10 rounded-full blur-[80px] pointer-events-none -top-10 -right-10" />
 
-          {me.isPremium ? (
-            <div className="space-y-2">
-              {me.subscriptionExpiresAt && (
-                <p className="text-sm text-muted-foreground">
-                  Active until {formatDate(me.subscriptionExpiresAt)}
-                </p>
-              )}
-              <Button variant="outline" onClick={() => setCancelOpen(true)}>
-                Cancel Subscription
-              </Button>
+          <div className="space-y-4 relative z-10">
+            <div>
+              <h2 className="flex items-center gap-2 font-heading text-2xl font-bold text-white">
+                Premium Plan <Crown className="size-5 text-accent" />
+              </h2>
+              <p className="text-4xl font-bold font-heading text-white mt-1">
+                $10
+                <span className="text-base font-light text-zinc-400">
+                  {" "}
+                  / month
+                </span>
+              </p>
             </div>
-          ) : (
-            <Button onClick={upgrade} disabled={busy}>
-              {busy && <Loader2 className="size-4 animate-spin" />}
-              {busy ? "Redirecting to Stripe..." : "Upgrade to Premium"}
-            </Button>
-          )}
+            <ul className="space-y-3 text-sm text-zinc-300 font-light">
+              {premiumFeatures.map((f) => (
+                <li key={f} className="flex items-center gap-3">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-accent/20 border border-accent/40 text-accent">
+                    <Check className="size-3.5" />
+                  </div>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pt-2 relative z-10">
+            {me.isPremium ? (
+              <div className="space-y-3">
+                {me.subscriptionExpiresAt && (
+                  <p className="text-xs text-zinc-400 font-light">
+                    Active until{" "}
+                    <span className="text-white font-medium">
+                      {formatDate(me.subscriptionExpiresAt)}
+                    </span>
+                  </p>
+                )}
+                <Button
+                  variant="outline"
+                  onClick={() => setCancelOpen(true)}
+                  className="w-full h-12 rounded-2xl border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 transition-all font-medium"
+                >
+                  Cancel Subscription
+                </Button>
+              </div>
+            ) : (
+              <Button
+                onClick={upgrade}
+                disabled={busy}
+                className="w-full h-12 rounded-2xl bg-white/10 border border-white/20 text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300 shadow-xl font-medium text-base"
+              >
+                {busy && <Loader2 className="size-4 animate-spin mr-2" />}
+                {busy ? "Redirecting to Stripe..." : "Upgrade to Premium"}
+              </Button>
+            )}
+          </div>
         </div>
       </div>
 
