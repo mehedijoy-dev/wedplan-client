@@ -83,13 +83,16 @@ export default function SignUpPage() {
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md space-y-6 rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
-        <div className="space-y-1 text-center">
-          <h1 className="font-heading text-3xl font-bold text-primary">
-            Create your account
+    <main className="flex min-h-[85vh] flex-1 items-center justify-center px-4 py-16 bg-[#09090b] text-white">
+      {/* Ambient Glow */}
+      <div className="absolute w-[400px] h-[400px] bg-accent/5 rounded-full blur-[120px] pointer-events-none -z-10" />
+
+      <div className="w-full max-w-md space-y-6 rounded-3xl border border-white/15 bg-[#121216] p-6 sm:p-8 backdrop-blur-2xl shadow-2xl">
+        <div className="space-y-2 text-center">
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-white">
+            Create your <span className="text-accent">account</span>
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-zinc-400 font-light">
             Join WedPlan as a customer or a vendor
           </p>
         </div>
@@ -99,7 +102,7 @@ export default function SignUpPage() {
             {(["customer", "vendor"] as const).map((r) => (
               <label
                 key={r}
-                className="cursor-pointer rounded-lg border p-3 text-center text-sm font-medium capitalize transition-colors has-[:checked]:border-primary has-[:checked]:bg-secondary has-[:checked]:text-primary"
+                className="cursor-pointer rounded-2xl border border-white/20 bg-white/5 p-3 text-center text-sm font-medium capitalize transition-all duration-300 hover:bg-white/10 has-[:checked]:border-accent has-[:checked]:bg-accent/10 has-[:checked]:text-accent text-zinc-300 shadow-lg"
               >
                 <input
                   type="radio"
@@ -115,66 +118,113 @@ export default function SignUpPage() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="name">Full Name</Label>
-            <Input id="name" name="name" placeholder="Your full name" />
+            <Label
+              htmlFor="name"
+              className="text-zinc-300 text-xs uppercase tracking-wider font-medium"
+            >
+              Full Name
+            </Label>
+            <Input
+              id="name"
+              name="name"
+              placeholder="Your full name"
+              className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 rounded-2xl h-12 focus-visible:ring-accent"
+            />
           </div>
 
           {role === "vendor" && (
             <div className="space-y-2">
-              <Label htmlFor="businessName">Business Name</Label>
+              <Label
+                htmlFor="businessName"
+                className="text-zinc-300 text-xs uppercase tracking-wider font-medium"
+              >
+                Business Name
+              </Label>
               <Input
                 id="businessName"
                 name="businessName"
                 placeholder="e.g. Dream Moments Studio"
+                className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 rounded-2xl h-12 focus-visible:ring-accent"
               />
             </div>
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label
+              htmlFor="email"
+              className="text-zinc-300 text-xs uppercase tracking-wider font-medium"
+            >
+              Email
+            </Label>
             <Input
               id="email"
               name="email"
               type="email"
               placeholder="you@example.com"
+              className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 rounded-2xl h-12 focus-visible:ring-accent"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label
+              htmlFor="password"
+              className="text-zinc-300 text-xs uppercase tracking-wider font-medium"
+            >
+              Password
+            </Label>
             <Input
               id="password"
               name="password"
               type="password"
               placeholder="Min 6 chars, upper and lower case"
+              className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 rounded-2xl h-12 focus-visible:ring-accent"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="image">Profile Image (optional)</Label>
-            <Input id="image" name="image" type="file" accept="image/*" />
+            <Label
+              htmlFor="image"
+              className="text-zinc-300 text-xs uppercase tracking-wider font-medium"
+            >
+              Profile Image (optional)
+            </Label>
+            <Input
+              id="image"
+              name="image"
+              type="file"
+              accept="image/*"
+              className="bg-white/5 border-white/20 text-white file:text-white file:bg-white/10 file:border-0 file:rounded-xl file:px-3 file:py-1 file:mr-3 rounded-2xl h-12 cursor-pointer"
+            />
           </div>
 
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading && <Loader2 className="size-4 animate-spin" />}
+          <Button
+            type="submit"
+            className="w-full h-12 rounded-2xl bg-white/10 border border-white/20 text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300 shadow-xl font-medium text-base mt-2"
+            disabled={loading}
+          >
+            {loading && <Loader2 className="size-4 animate-spin mr-2" />}
             {loading ? "Creating account..." : "Sign Up"}
           </Button>
         </form>
 
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <div className="h-px flex-1 bg-border" /> OR{" "}
-          <div className="h-px flex-1 bg-border" />
+        <div className="flex items-center gap-3 text-xs text-zinc-500">
+          <div className="h-px flex-1 bg-white/10" /> OR{" "}
+          <div className="h-px flex-1 bg-white/10" />
         </div>
 
-        <Button variant="outline" className="w-full" onClick={handleGoogle}>
+        <Button
+          variant="outline"
+          className="w-full h-12 rounded-2xl border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white transition-all duration-300 shadow-lg"
+          onClick={handleGoogle}
+        >
           Continue with Google
         </Button>
 
-        <p className="text-center text-sm text-muted-foreground">
+        <p className="text-center text-sm text-zinc-400 font-light">
           Already have an account?{" "}
           <Link
             href="/sign-in"
-            className="font-medium text-primary hover:underline"
+            className="font-medium text-accent hover:underline"
           >
             Sign In
           </Link>
