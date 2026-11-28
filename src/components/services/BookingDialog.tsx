@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { apiFileFetch } from "@/lib/api"; // or apiFetch based on your imports
+import { apiFetch } from "@/lib/api";
 
 type Props = {
   serviceId: string;
@@ -80,20 +80,26 @@ export default function BookingDialog({
 
         <form onSubmit={handleSubmit} className="space-y-5 mt-2">
           <div className="space-y-2">
-            <Label htmlFor="eventDate" className="text-zinc-200 text-xs uppercase tracking-wider font-medium">
+            <Label
+              htmlFor="eventDate"
+              className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+            >
               Event Date
             </Label>
-            <Input 
-              id="eventDate" 
-              name="eventDate" 
-              type="date" 
-              min={today} 
-              className="bg-white/5 border-white/20 text-white rounded-2xl h-12 focus-visible:ring-accent" 
+            <Input
+              id="eventDate"
+              name="eventDate"
+              type="date"
+              min={today}
+              className="bg-white/5 border-white/20 text-white rounded-2xl h-12 focus-visible:ring-accent"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="eventLocation" className="text-zinc-200 text-xs uppercase tracking-wider font-medium">
+            <Label
+              htmlFor="eventLocation"
+              className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+            >
               Event Location
             </Label>
             <Input
@@ -105,7 +111,10 @@ export default function BookingDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="message" className="text-zinc-200 text-xs uppercase tracking-wider font-medium">
+            <Label
+              htmlFor="message"
+              className="text-zinc-200 text-xs uppercase tracking-wider font-medium"
+            >
               Additional Message
             </Label>
             <textarea
@@ -117,9 +126,9 @@ export default function BookingDialog({
             />
           </div>
 
-          <Button 
-            type="submit" 
-            className="w-full h-12 rounded-2xl bg-white/10 border border-white/20 text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300 shadow-xl font-medium text-base mt-4" 
+          <Button
+            type="submit"
+            className="w-full h-12 rounded-2xl bg-white/10 border border-white/20 text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300 shadow-xl font-medium text-base mt-4"
             disabled={loading}
           >
             {loading && <Loader2 className="size-4 animate-spin mr-2" />}
