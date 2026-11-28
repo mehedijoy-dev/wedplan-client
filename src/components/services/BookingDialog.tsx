@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { apiFetch } from "@/lib/api";
+import { apiFileFetch } from "@/lib/api"; // or apiFetch based on your imports
 
 type Props = {
   serviceId: string;
@@ -68,36 +68,61 @@ export default function BookingDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Request Booking</DialogTitle>
-          <DialogDescription>{serviceName}</DialogDescription>
+      <DialogContent className="border border-white/15 bg-[#121216] text-white backdrop-blur-2xl shadow-2xl rounded-3xl sm:max-w-lg">
+        <DialogHeader className="space-y-2">
+          <DialogTitle className="font-heading text-2xl font-bold text-white tracking-tight">
+            Request Booking
+          </DialogTitle>
+          <DialogDescription className="text-zinc-300 font-light text-sm">
+            {serviceName}
+          </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+
+        <form onSubmit={handleSubmit} className="space-y-5 mt-2">
           <div className="space-y-2">
-            <Label htmlFor="eventDate">Event Date</Label>
-            <Input id="eventDate" name="eventDate" type="date" min={today} />
+            <Label htmlFor="eventDate" className="text-zinc-200 text-xs uppercase tracking-wider font-medium">
+              Event Date
+            </Label>
+            <Input 
+              id="eventDate" 
+              name="eventDate" 
+              type="date" 
+              min={today} 
+              className="bg-white/5 border-white/20 text-white rounded-2xl h-12 focus-visible:ring-accent" 
+            />
           </div>
+
           <div className="space-y-2">
-            <Label htmlFor="eventLocation">Event Location</Label>
+            <Label htmlFor="eventLocation" className="text-zinc-200 text-xs uppercase tracking-wider font-medium">
+              Event Location
+            </Label>
             <Input
               id="eventLocation"
               name="eventLocation"
               placeholder="e.g. Hotel Sonargaon, Dhaka"
+              className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 rounded-2xl h-12 focus-visible:ring-accent"
             />
           </div>
+
           <div className="space-y-2">
-            <Label htmlFor="message">Additional Message</Label>
+            <Label htmlFor="message" className="text-zinc-200 text-xs uppercase tracking-wider font-medium">
+              Additional Message
+            </Label>
             <textarea
               id="message"
               name="message"
               rows={4}
               placeholder="Tell the vendor about your event..."
-              className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full rounded-2xl border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all duration-300"
             />
           </div>
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading && <Loader2 className="size-4 animate-spin" />}
+
+          <Button 
+            type="submit" 
+            className="w-full h-12 rounded-2xl bg-white/10 border border-white/20 text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300 shadow-xl font-medium text-base mt-4" 
+            disabled={loading}
+          >
+            {loading && <Loader2 className="size-4 animate-spin mr-2" />}
             {loading ? "Sending..." : "Send Booking Request"}
           </Button>
         </form>
