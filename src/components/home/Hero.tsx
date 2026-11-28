@@ -10,7 +10,7 @@ const BG =
 
 export default function Hero() {
   return (
-    <section className="relative isolate flex min-h-[90vh] items-center justify-center overflow-hidden bg-black py-20">
+    <section className="relative isolate flex min-h-[90vh] items-center justify-center overflow-hidden bg-black py-20 px-4 sm:px-6">
       {/* Background Image with Slow Zoom Animation */}
       <div className="absolute inset-0 -z-25 overflow-hidden">
         <motion.img
@@ -31,7 +31,7 @@ export default function Hero() {
       {/* Rich Dark Luxury Gradient Overlay */}
       <div className="absolute inset-0 -z-20 bg-gradient-to-b from-black/75 via-black/45 to-black/85 backdrop-blur-[1px]" />
 
-      <div className="mx-auto max-w-4xl px-4 text-center text-white relative z-10 space-y-8">
+      <div className="mx-auto max-w-4xl w-full text-center text-white relative z-10 space-y-8">
         {/* Top Glowing Badge */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -48,9 +48,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-heading text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]"
+          className="font-heading text-3xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.15] px-2"
         >
-          Your Dream Wedding, <br />
+          Your Dream Wedding, <br className="hidden sm:inline" />
           <span className="bg-gradient-to-r from-accent via-pink-200 to-white bg-clip-text text-transparent">
             Beautifully Planned
           </span>
@@ -61,7 +61,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mx-auto max-w-2xl text-base sm:text-lg text-gray-300 font-light leading-relaxed"
+          className="mx-auto max-w-2xl text-sm sm:text-base md:text-lg text-gray-300 font-light leading-relaxed px-4"
         >
           Discover trusted photographers, breathtaking venues, master decorators
           and luxury caterers, all curated in one magnificent platform.
