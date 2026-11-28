@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 
 import FadeIn from "@/components/home/FadeIn";
-import SectionHeading from "@/components/home/SectionHeading";
 
 const items: {
   name: string;
@@ -73,17 +72,28 @@ export default function Categories() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-        {/* Section Heading */}
+        {/* Section Heading with Luxury Badge */}
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent text-xs sm:text-sm font-medium backdrop-blur-md shadow-lg">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent text-xs sm:text-sm font-medium backdrop-blur-md shadow-lg"
+          >
             <Sparkles className="size-4 animate-pulse" />
             <span>Curated Collections</span>
-          </div>
+          </motion.div>
 
-          <SectionHeading
-            title="Explore by Category"
-            subtitle="Everything you need for your luxury wedding, meticulously organized by service type."
-          />
+          <div className="space-y-3">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+              Explore by <span className="text-accent">Category</span>
+            </h2>
+            <p className="text-base sm:text-lg text-zinc-300 font-light max-w-2xl mx-auto">
+              Everything you need for your luxury wedding, meticulously
+              organized by service type.
+            </p>
+          </div>
         </div>
 
         {/* Categories Rich Image Cards Grid */}
@@ -92,7 +102,7 @@ export default function Categories() {
             <FadeIn key={c.name} delay={i * 0.05}>
               <Link
                 href={`/services?category=${encodeURIComponent(c.name)}`}
-                className="group relative flex flex-col justify-end h-80 rounded-3xl overflow-hidden border border-white/20 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:border-accent"
+                className="group relative flex flex-col justify-end h-80 rounded-3xl overflow-hidden border border-white/25 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:border-accent"
               >
                 {/* Background Image */}
                 <div className="absolute inset-0 z-0">
@@ -104,7 +114,7 @@ export default function Categories() {
                 </div>
 
                 {/* Dark Gradient Overlay for readability */}
-                <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/95 via-black/40 to-black/20" />
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/95 via-black/50 to-black/20" />
 
                 {/* Content inside Card */}
                 <div className="p-6 sm:p-8 relative z-20 flex flex-col justify-end h-full">
@@ -126,7 +136,7 @@ export default function Categories() {
                       </div>
                     </div>
                     <p className="text-sm text-gray-200 font-light line-clamp-2">
-                      {c.bluroor ?? c.blurb}
+                      {c.blurb}
                     </p>
                   </div>
                 </div>
