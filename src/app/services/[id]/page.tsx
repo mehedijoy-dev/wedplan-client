@@ -16,6 +16,7 @@ import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types";
 import { API_URL } from "@/lib/config";
+
 export default function ServiceDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -47,12 +48,18 @@ export default function ServiceDetailsPage() {
 
   if (error) {
     return (
-      <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-        <h1 className="font-heading text-3xl font-bold text-primary">
+      <main className="flex min-h-[70vh] flex-1 flex-col items-center justify-center gap-4 p-8 text-center bg-[#09090b] text-white">
+        <h1 className="font-heading text-3xl font-bold text-white">
           Service not found
         </h1>
-        <p className="text-muted-foreground">{error}</p>
-        <Link href="/services" className={buttonVariants()}>
+        <p className="text-zinc-400 font-light">{error}</p>
+        <Link
+          href="/services"
+          className={buttonVariants({
+            className:
+              "rounded-2xl bg-white/10 border border-white/20 text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300 shadow-xl font-medium",
+          })}
+        >
           Back to Browse Services
         </Link>
       </main>
@@ -67,34 +74,36 @@ export default function ServiceDetailsPage() {
     service.vendor?.businessName || service.vendor?.name || "Vendor";
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+    <main className="min-h-screen bg-[#09090b] text-white mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6">
       <Link
         href="/services"
-        className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
+        className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-accent transition-colors font-light"
       >
         <ArrowLeft className="size-4" /> Back to services
       </Link>
 
       <div className="grid gap-8 lg:grid-cols-5">
         {/* Gallery */}
-        <div className="space-y-3 lg:col-span-3">
-          <div className="aspect-[16/10] overflow-hidden rounded-2xl border bg-muted">
+        <div className="space-y-4 lg:col-span-3">
+          <div className="aspect-[16/10] overflow-hidden rounded-3xl border border-white/15 bg-[#121216] shadow-2xl backdrop-blur-2xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={service.images[active]}
               alt={service.serviceName}
-              className="size-full object-cover"
+              className="size-full object-cover transition-transform duration-500 hover:scale-105"
             />
           </div>
           {service.images.length > 1 && (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3">
               {service.images.map((img, i) => (
                 <button
                   key={img}
                   onClick={() => setActive(i)}
                   className={cn(
-                    "size-16 overflow-hidden rounded-lg border-2",
-                    i === active ? "border-primary" : "border-transparent",
+                    "size-20 overflow-hidden rounded-2xl border-2 transition-all duration-300 shadow-lg",
+                    i === active
+                      ? "border-accent scale-105"
+                      : "border-white/15 opacity-60 hover:opacity-100",
                   )}
                   aria-label={`Show image ${i + 1}`}
                 >
@@ -107,69 +116,78 @@ export default function ServiceDetailsPage() {
         </div>
 
         {/* Info */}
-        <div className="space-y-5 lg:col-span-2">
-          <Badge variant="secondary">{service.category}</Badge>
-          <h1 className="font-heading text-4xl font-bold leading-tight">
-            {service.serviceName}
-          </h1>
-          <p className="text-3xl font-semibold text-primary">
-            {formatPrice(service.price)}
-          </p>
-          <p className="flex items-center gap-1.5 text-muted-foreground">
-            <MapPin className="size-4" /> {service.location}
-          </p>
+        <div className="space-y-6 lg:col-span-2 rounded-3xl border border-white/15 bg-[#121216] p-6 sm:p-8 backdrop-blur-2xl shadow-2xl flex flex-col justify-between">
+          <div className="space-y-4">
+            <Badge className="rounded-xl bg-white/10 border border-white/20 text-accent font-medium px-3 py-1">
+              {service.category}
+            </Badge>
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold leading-tight text-white">
+              {service.serviceName}
+            </h1>
+            <p className="text-3xl font-bold font-heading text-accent">
+              {formatPrice(service.price)}
+            </p>
+            <p className="flex items-center gap-2 text-zinc-300 font-light text-sm">
+              <MapPin className="size-4 text-accent shrink-0" />{" "}
+              {service.location}
+            </p>
 
-          <div className="flex items-center gap-3 rounded-xl border bg-card p-4">
-            <Avatar>
-              <AvatarImage
-                src={service.vendor?.image ?? undefined}
-                alt={vendorName}
-              />
-              <AvatarFallback>
-                {vendorName.charAt(0).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
-            <div>
-              <p className="flex items-center gap-1.5 font-medium">
-                {vendorName}
-                {service.vendor?.isPremium && (
-                  <Crown
-                    className="size-4 text-accent"
-                    aria-label="Premium vendor"
-                  />
-                )}
-              </p>
-              <p className="text-xs text-muted-foreground">Service provider</p>
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 shadow-inner">
+              <Avatar className="border border-white/20">
+                <AvatarImage
+                  src={service.vendor?.image ?? undefined}
+                  alt={vendorName}
+                />
+                <AvatarFallback className="bg-white/10 text-white font-medium">
+                  {vendorName.charAt(0).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div>
+                <p className="flex items-center gap-1.5 font-medium text-white">
+                  {vendorName}
+                  {service.vendor?.isPremium && (
+                    <Crown
+                      className="size-4 text-accent"
+                      aria-label="Premium vendor"
+                    />
+                  )}
+                </p>
+                <p className="text-xs text-zinc-400 font-light">
+                  Service provider
+                </p>
+              </div>
             </div>
           </div>
 
-          {role === "vendor" ? (
-            <p className="rounded-xl bg-secondary p-4 text-sm text-secondary-foreground">
-              {isOwner
-                ? "This is your own service. You cannot book it."
-                : "Vendor accounts cannot submit booking requests. Please use a customer account."}
-            </p>
-          ) : role === "admin" ? (
-            <p className="rounded-xl bg-secondary p-4 text-sm text-secondary-foreground">
-              Admin accounts cannot submit booking requests.
-            </p>
-          ) : (
-            <Button
-              size="lg"
-              className="w-full"
-              onClick={() => setBookOpen(true)}
-            >
-              Request Booking
-            </Button>
-          )}
+          <div className="pt-4">
+            {role === "vendor" ? (
+              <p className="rounded-2xl border border-white/15 bg-white/5 p-4 text-sm text-zinc-300 font-light">
+                {isOwner
+                  ? "This is your own service. You cannot book it."
+                  : "Vendor accounts cannot submit booking requests. Please use a customer account."}
+              </p>
+            ) : role === "admin" ? (
+              <p className="rounded-2xl border border-white/15 bg-white/5 p-4 text-sm text-zinc-300 font-light">
+                Admin accounts cannot submit booking requests.
+              </p>
+            ) : (
+              <Button
+                size="lg"
+                className="w-full h-12 rounded-2xl bg-white/10 border border-white/20 text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300 shadow-xl font-medium text-base"
+                onClick={() => setBookOpen(true)}
+              >
+                Request Booking
+              </Button>
+            )}
+          </div>
         </div>
       </div>
 
-      <section className="mt-10 space-y-3">
-        <h2 className="font-heading text-2xl font-semibold">
+      <section className="mt-16 space-y-4 rounded-3xl border border-white/15 bg-[#121216] p-6 sm:p-8 backdrop-blur-2xl shadow-2xl">
+        <h2 className="font-heading text-2xl font-bold text-white tracking-tight">
           About this service
         </h2>
-        <p className="whitespace-pre-line leading-relaxed text-muted-foreground">
+        <p className="whitespace-pre-line leading-relaxed text-zinc-300 font-light text-base">
           {service.description}
         </p>
       </section>
